@@ -8,7 +8,7 @@ Estudio Ingeniería en Sistemas Computacionales en el Tec de Colima. Desarrollo 
 
 | Proyecto | Decisión técnica | Evidencia |
 | --- | --- | --- |
-| [Brisa](https://sinhue-buenrostro.vercel.app/proyectos/brisa/) | Recuperar una cola de descargas si se interrumpe la escritura en disco. | [Implementación en C#](https://github.com/Sinhuetl26/Brisa/blob/main/codigo/QueueStore.cs) y [versiones publicadas](https://github.com/Sinhuetl26/Brisa/releases) |
+| [Brisa](https://sinhue-buenrostro.vercel.app/proyectos/brisa/) | Recuperar una cola de descargas si se interrumpe la escritura en disco. | [Implementación en C#](https://github.com/Sinhuetl26/Brisa/blob/v1.2.1/src/Brisa/QueueStore.cs) y [versiones publicadas](https://github.com/Sinhuetl26/Brisa/releases) |
 | [Overlayed](https://sinhue-buenrostro.vercel.app/proyectos/overlayed/) | Identificar la ventana activa en Windows y filtrar la superposición por ejecutable. | [Propuesta y pruebas en Rust](https://github.com/overlayeddev/overlayed/pull/317) |
 | [Núcleo Cromático](https://sinhue-buenrostro.vercel.app/proyectos/nucleo/) | Derivar HSV de tres canales RGB y tratar los casos sin saturación. | [Exposición interactiva](https://nucleo-cromatico.vercel.app/) y [código](https://github.com/Sinhuetl26/Nucleo-Cromatico) |
 | [Systech Studio](https://sinhue-buenrostro.vercel.app/proyectos/systech/) | Calcular comisiones por tipo de venta y agrupar operaciones de inventario. | [Prototipo de punto de venta](https://github.com/Sinhuetl26/pos-barberia-saas) |

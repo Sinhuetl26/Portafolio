@@ -1,0 +1,32 @@
+{
+  "name": "sinhue-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "dev": "next dev",
+    "lint": "eslint app components data",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/color.mjs",
+    "preview": "node preview.mjs",
+    "e2e": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "geist": "1.10.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}

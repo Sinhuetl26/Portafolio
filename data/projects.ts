@@ -45,8 +45,8 @@ export const projects: Project[] = [
     ],
     links: [
       ["Versiones para Windows", brisa + "/releases"],
-      ["Persistencia en C#", brisa + "/blob/main/codigo/QueueStore.cs#L39-L84"],
-      ["Pruebas de la cola", brisa + "/blob/main/codigo/pruebas/Test.cs"],
+      ["Persistencia en C#", brisa + "/blob/v1.2.1/src/Brisa/QueueStore.cs#L39-L84"],
+      ["Pruebas de la cola", brisa + "/blob/v1.2.1/tests/Test.cs"],
       ["Repositorio", brisa],
     ],
   },

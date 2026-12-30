@@ -5,3 +5,8 @@ out/
 *.tsbuildinfo
 .env*
 next-env.d.ts
+
+# Salidas de las pruebas e2e
+docs/links.txt
+docs/screens/*.jpg
+!docs/screens/inicio*.jpg

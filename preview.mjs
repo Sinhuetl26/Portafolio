@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { extname, resolve } from "node:path";
+import { readFile, stat } from "node:fs/promises";
+import { basename, dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("./out/", import.meta.url));
 const types = {
@@ -14,18 +14,53 @@ const types = {
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
 };
+// Next exporta algunos payloads RSC en carpetas
+// (__next.proyectos/$d$slug/__PAGE__.txt) pero el cliente los pide unidos por
+// puntos (__next.proyectos.$d$slug.__PAGE__.txt). Sin esto, la precarga da 404.
+async function resolveDotted(dir, name) {
+  const parts = name.split(".");
+  async function walk(current, start) {
+    for (let end = start + 1; end <= parts.length; end++) {
+      const candidate = resolve(current, parts.slice(start, end).join("."));
+      let info;
+      try {
+        info = await stat(candidate);
+      } catch {
+        continue;
+      }
+      if (end === parts.length) {
+        if (info.isFile()) return candidate;
+      } else if (info.isDirectory()) {
+        const found = await walk(candidate, end);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+  return walk(dir, 0);
+}
 export function serve(port = 4173) {
   return createServer(async (req, res) => {
     try {
       const path = decodeURIComponent(
         new URL(req.url, "http://localhost").pathname,
       );
-      const filename = resolve(
+      let filename = resolve(
         root,
         "." + path + (extname(path) ? "" : "/index.html"),
       );
       if (!filename.startsWith(root)) throw Error();
-      const buffer = await readFile(filename);
+      let buffer;
+      try {
+        buffer = await readFile(filename);
+      } catch (missing) {
+        const dotted = basename(filename).startsWith("__next.")
+          ? await resolveDotted(dirname(filename), basename(filename))
+          : null;
+        if (!dotted || !dotted.startsWith(root)) throw missing;
+        filename = dotted;
+        buffer = await readFile(filename);
+      }
       const range = req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
       res.setHeader(
         "Content-Type",
